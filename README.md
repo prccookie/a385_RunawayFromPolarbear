@@ -8,3 +8,14 @@
 	- Assets/Scenes/SampleScene.unityを開く
 	- ウィンドウ->一般->デバイスシミュレーターを開く
 	- ヒエラルキー内のSampleScene/Canvas/Panel/Text (TMP)でテキストを編集し、漢字以外の日本語が表示されることを確認する
+
+---
+## フォルダ構成
+- Plugins
+	- iOS - iOSで使用する広告関係プラグイン
+- Resources
+	- AppIcons - アプリのアイコンを入れるフォルダ（なければ作成してください）
+	- Images - ゲームに使用する画像を入れるフォルダ（なければ作成してください）
+- Scenes - シーンファイルを入れるフォルダ
+- Scripts - スクリプトファイルを入れるフォルダ
+- TextMesh Pro - TextMesh Proのフォルダ
