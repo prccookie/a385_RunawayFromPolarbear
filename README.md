@@ -19,3 +19,34 @@
 - Scenes - シーンファイルを入れるフォルダ
 - Scripts - スクリプトファイルを入れるフォルダ
 - TextMesh Pro - TextMesh Proのフォルダ
+
+---
+
+## プラグイン
+
+- Google Play Store アプリケーションバージョンチェック用パッケージ
+  - [GitHub](https://github.com/google/play-unity-plugins/releases)
+- 広告用Xcode用フレームワーク
+  - トラッキング許可のダイアログを表示させること
+  - 起動時の画面に以下のコードを追記
+
+```C#
+using System.Runtime.InteropServices;
+
+public class XXXX: MonoBehaviour
+{
+
+#if UNITY_IOS
+  [DllImport("__Internal")]
+  private static extern _requestIDFA();
+#endif
+  
+  void Start()
+	{
+#if UNITY_IOS
+  	_requestIDFA();
+#endif
+	}
+}
+```
+
