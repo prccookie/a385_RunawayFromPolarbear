@@ -8,10 +8,10 @@ using Unity.Advertisement.IosSupport;
 
 public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityAdsLoadListener, IUnityAdsShowListener
 {
-    [Header("GameID")]
-    [Tooltip("UnityAdsに設定されたGameID")]
-    [SerializeField] string ios_gameId = "4817036";
-    [SerializeField] string android_gameId = "4817037";
+    // [Header("GameID")]
+    // [Tooltip("UnityAdsに設定されたGameID")]
+    string android_gameId = "";
+    string ios_gameId = "";
     // BannerID
     const string ios_bannerPlacementId = "Banner_iOS";
     const string android_bannetPlacementId = "Banner_Android";
@@ -28,9 +28,12 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     private bool _isLoadedBanner = false;
     private bool _isLoadedInterstitial = false;
     private bool _adClosed = false;
-    
     void Start()
     {
+        ios_gameId = UnityAdsGameIDs.iOS_GameID;;
+        android_gameId = UnityAdsGameIDs.Android_GameID;
+        Debug.Log("iOS ID " + ios_gameId);
+        Debug.Log("Android ID " + android_gameId);
         setPlatform();
         StartCoroutine(CheckATTracking());
         _initializationAds = Advertisement.isInitialized;
@@ -38,7 +41,6 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
         {
             InitializeAds();
         }
-
     }
     void Update()
     {
@@ -71,7 +73,6 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     {
         Debug.Log("InitializeAds GameID " + _gameId);
         Advertisement.Initialize(_gameId, testMode, this);
-        _initializationAds = true;
     }
 
     private IEnumerator CheckATTracking()
@@ -168,6 +169,7 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     }
     public void ShowInterstitialAds()
     {
+        AdClosed = false;
         Debug.Log("ShowInterstitialAds Ad: " + _interstitialAdUnitId);
 		Advertisement.Show(_interstitialAdUnitId, this);
     }
@@ -194,7 +196,10 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
         // Optionally execite code if the Ad Unit fails to show, such as loading another ad.
     }
 
-    public void OnUnityAdsShowStart(string adUnitId) { }
+    public void OnUnityAdsShowStart(string adUnitId)
+    {
+        Debug.Log($"OnUnityAdsShowStart {adUnitId}");
+    }
     public void OnUnityAdsShowClick(string adUnitId) { }
 
     /// <summary>
