@@ -26,7 +26,7 @@ public static class ConstantsClassCreator
   };
 
   private const string Extension = ".cs";
-  private const string DirectoryPath =  "Assets/Scripts/";
+  private const string DirectoryPath =  "Assets/UnityAds/Scripts/";
 
   //定数の区切り文字
   private const char DELIMITER = '_';
@@ -128,7 +128,7 @@ public static class ConstantsClassCreator
     File.WriteAllText (exportPath, builder.ToString (), Encoding.UTF8);
     AssetDatabase.Refresh (ImportAssetOptions.ImportRecursive);
 
-    Debug.Log (className + Extension + "の作成が完了しました");
+    Debug.Log (exportPath + "の作成が完了しました");
   }
 
 

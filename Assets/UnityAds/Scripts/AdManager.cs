@@ -8,8 +8,7 @@ using Unity.Advertisement.IosSupport;
 
 public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityAdsLoadListener, IUnityAdsShowListener
 {
-    // [Header("GameID")]
-    // [Tooltip("UnityAdsに設定されたGameID")]
+    // GameIDs
     string android_gameId = "";
     string ios_gameId = "";
     // BannerID
@@ -77,8 +76,11 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     }
     private void setPlatform()
     {
-        _gameId = (Application.platform == RuntimePlatform.IPhonePlayer)
-            ? ios_gameId : android_gameId;
+#if UNITY_IOS
+        _gameId = ios_gameId;
+#elif UNITY_ANDROID
+        _gameId = android_gameId;
+#endif
         Debug.Log("setPlatform GameID " + _gameId);
         if (Application.platform == RuntimePlatform.IPhonePlayer)
         {
@@ -160,7 +162,12 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
         Debug.Log("LoadBannerAds Ad: " + _bannerAdUnitId);
         Advertisement.Banner.Load(_bannerAdUnitId);
     }
-    public IEnumerator ShowBannerAds()
+    public void ShowBannerAds()
+    {
+        Debug.Log("ShowBannerAds Ad: " + _bannerAdUnitId);
+        Advertisement.Banner.Show(_bannerAdUnitId);
+    }
+    public IEnumerator ShowBannerAdsAsync()
     {
         Debug.Log("ShowBannerAds Ad: " + _bannerAdUnitId);
         while (!IsLoadedBanner)
@@ -178,6 +185,16 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     {
         AdClosed = false;
         Debug.Log("ShowInterstitialAds Ad: " + _interstitialAdUnitId);
+		Advertisement.Show(_interstitialAdUnitId, this);
+    }
+    public IEnumerator ShowInterstitialAdsAsync()
+    {
+        Debug.Log("ShowInterstitialAds Ad: " + _interstitialAdUnitId);
+        while (!IsLoadedInterstitial)
+        {
+            yield return new WaitForSeconds(0.3f);
+        }
+        AdClosed = false;
 		Advertisement.Show(_interstitialAdUnitId, this);
     }
     public void OnUnityAdsAdLoaded(string placementId)
