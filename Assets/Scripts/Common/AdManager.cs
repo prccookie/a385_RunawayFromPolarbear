@@ -27,7 +27,30 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     private bool _isLoading = false;
     private bool _isLoadedBanner = false;
     private bool _isLoadedInterstitial = false;
+    private bool _adStarted = false;
     private bool _adClosed = false;
+
+    public bool InitializationAds {
+		get { return _initializationAds; }
+		set { _initializationAds = value; }
+	}
+    public bool IsLoadedBanner {
+		get { return _isLoadedBanner; }
+		set { _isLoadedBanner = value; }
+	}
+	public bool IsLoadedInterstitial {
+		get { return _isLoadedInterstitial; }
+		set { _isLoadedInterstitial = value; }
+	}
+	public bool AdStarted {
+		get { return _adStarted; }
+		set { _adStarted = value; }
+	}
+	public bool AdClosed {
+		get { return _adClosed; }
+		set { _adClosed = value; }
+	}
+
     void Start()
     {
         ios_gameId = UnityAdsGameIDs.iOS_GameID;;
@@ -131,22 +154,6 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
         Debug.Log($"Unity Ads Initialization Failed: {error.ToString()} - {message}");
 		_initializationAds = false;
     }
-    public bool InitializationAds {
-		get { return _initializationAds; }
-		set { _initializationAds = value; }
-	}
-    public bool IsLoadedBanner {
-		get { return _isLoadedBanner; }
-		set { _isLoadedBanner = value; }
-	}
-	public bool IsLoadedInterstitial {
-		get { return _isLoadedInterstitial; }
-		set { _isLoadedInterstitial = value; }
-	}
-	public bool AdClosed {
-		get { return _adClosed; }
-		set { _adClosed = value; }
-	}
     public void LoadBannerAds()
     {
         Advertisement.Banner.SetPosition(BannerPosition.BOTTOM_CENTER);
@@ -199,6 +206,7 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     public void OnUnityAdsShowStart(string adUnitId)
     {
         Debug.Log($"OnUnityAdsShowStart {adUnitId}");
+        _adStarted = true;
     }
     public void OnUnityAdsShowClick(string adUnitId) { }
 
@@ -210,6 +218,7 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     public void OnUnityAdsShowComplete(string placementId, UnityAdsShowCompletionState showCompletionState)
     {
         _adClosed = true;
+        _adStarted = false;
         Debug.Log("OnUnityAdsShowComplete:" + placementId + " State:" + showCompletionState.ToString());
 	}
 }
