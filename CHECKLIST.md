@@ -6,6 +6,7 @@
 
 - 最新の[Template](https://bitbucket.org/garhi-sdgs/template/src/master/)をフォークしてリポジトリを作成した
 - Unity Editorバージョンは **2021.3.6f1** である
+- スクリプトファイルの文字コードを**UTF-8**で保存してある
 - ゲームの動作に不要なファイル・パッケージは削除済みである
   - TextMesh Proを使用していない場合は削除してもよい
   - 基本的に *Assets/Plugins* 以下には *iOS* フォルダしか存在しない
