@@ -38,7 +38,7 @@ public class XXXX: MonoBehaviour
 
 #if UNITY_IOS
   [DllImport("__Internal")]
-  private static extern _requestIDFA();
+  private static extern void _requestIDFA();
 #endif
   
   void Start()
