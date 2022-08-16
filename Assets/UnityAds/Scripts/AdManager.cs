@@ -29,22 +29,41 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     private bool _adStarted = false;
     private bool _adClosed = false;
 
+    /// <summary>
+    /// 広告が初期化されているか
+    /// </summary>
     public bool InitializationAds {
 		get { return _initializationAds; }
 		set { _initializationAds = value; }
 	}
+
+    /// <summary>
+    /// バナーがロードされているか
+    /// </summary>
     public bool IsLoadedBanner {
 		get { return _isLoadedBanner; }
 		set { _isLoadedBanner = value; }
 	}
+
+    /// <summary>
+    /// 動画広告がロードされているか
+    /// </summary>
 	public bool IsLoadedInterstitial {
 		get { return _isLoadedInterstitial; }
 		set { _isLoadedInterstitial = value; }
 	}
+
+    /// <summary>
+    /// 動画広告が開始したか
+    /// </summary>
 	public bool AdStarted {
 		get { return _adStarted; }
 		set { _adStarted = value; }
 	}
+
+    /// <summary>
+    /// 動画広告が終了したか
+    /// </summary>
 	public bool AdClosed {
 		get { return _adClosed; }
 		set { _adClosed = value; }
@@ -78,19 +97,13 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     {
 #if UNITY_IOS
         _gameId = ios_gameId;
+        _bannerAdUnitId = ios_bannerPlacementId;
+        _interstitialAdUnitId = ios_interstitialPlacementId;
 #elif UNITY_ANDROID
         _gameId = android_gameId;
+        _bannerAdUnitId = android_bannetPlacementId;
+		_interstitialAdUnitId = android_interstitialPlacementId;
 #endif
-        Debug.Log("setPlatform GameID " + _gameId);
-        if (Application.platform == RuntimePlatform.IPhonePlayer)
-        {
-            _bannerAdUnitId = ios_bannerPlacementId;
-			_interstitialAdUnitId = ios_interstitialPlacementId;
-        } else {
-            _bannerAdUnitId = android_bannetPlacementId;
-			_interstitialAdUnitId = android_interstitialPlacementId;
-		}
-
     }
 
 	// Initialize
@@ -145,28 +158,50 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
 #endif
     }
 
+    /// <summary>
+    /// 広告処理の初期化完了時にコールされます
+    /// </summary>
     public void OnInitializationComplete()
     {
         Debug.Log($"Unity Ads initialization({_gameId}) complete.");
         _initializationAds = true;
         SetMetaData();
     }
+
+    /// <summary>
+    /// 広告処理の初期化失敗時にコールされます
+    /// </summary>
+    /// <param name="error"></param>
+    /// <param name="message"></param>
     public void OnInitializationFailed(UnityAdsInitializationError error, string message)
     {
         Debug.Log($"Unity Ads Initialization Failed: {error.ToString()} - {message}");
 		_initializationAds = false;
     }
+
+    /// <summary>
+    /// バナー広告をロードします
+    /// </summary>
     public void LoadBannerAds()
     {
         Advertisement.Banner.SetPosition(BannerPosition.BOTTOM_CENTER);
         Debug.Log("LoadBannerAds Ad: " + _bannerAdUnitId);
         Advertisement.Banner.Load(_bannerAdUnitId);
     }
+
+    /// <summary>
+    /// バナー広告を表示します
+    /// </summary>
     public void ShowBannerAds()
     {
         Debug.Log("ShowBannerAds Ad: " + _bannerAdUnitId);
         Advertisement.Banner.Show(_bannerAdUnitId);
     }
+
+    /// <summary>
+    /// 非同期でバナー広告を表示します
+    /// </summary>
+    /// <returns>IEnumerator</returns>
     public IEnumerator ShowBannerAdsAsync()
     {
         Debug.Log("ShowBannerAds Ad: " + _bannerAdUnitId);
@@ -176,17 +211,31 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
         }
         Advertisement.Banner.Show(_bannerAdUnitId);
     }
+
+    /// <summary>
+    /// 動画広告をロードします
+    /// </summary>
     public void LoadInterstitialAds()
     {
         Debug.Log("LoadInterstitialAds Ad: " + _interstitialAdUnitId);
         Advertisement.Load(_interstitialAdUnitId, this);
     }
+
+    /// <summary>
+    /// 動画広告を表示します
+    /// </summary>
     public void ShowInterstitialAds()
     {
         AdClosed = false;
         Debug.Log("ShowInterstitialAds Ad: " + _interstitialAdUnitId);
 		Advertisement.Show(_interstitialAdUnitId, this);
     }
+
+    /// <summary>
+    /// 非同期で動画広告を表示します
+    /// ロードが完了していない場合は0.3秒待機します
+    /// </summary>
+    /// <returns>IEnumerator</returns>
     public IEnumerator ShowInterstitialAdsAsync()
     {
         Debug.Log("ShowInterstitialAds Ad: " + _interstitialAdUnitId);
@@ -197,6 +246,11 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
         AdClosed = false;
 		Advertisement.Show(_interstitialAdUnitId, this);
     }
+
+    /// <summary>
+    /// 広告がロードされたときにコールされます
+    /// </summary>
+    /// <param name="placementId"></param>
     public void OnUnityAdsAdLoaded(string placementId)
     {
         Debug.Log("OnUnityAdsAdLoaded:" + placementId);
@@ -208,27 +262,49 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
                 break;
         }
     }
+
+    /// <summary>
+    /// 広告のロード失敗時にコールされます
+    /// </summary>
+    /// <param name="adUnitId"></param>
+    /// <param name="error"></param>
+    /// <param name="message"></param>
     public void OnUnityAdsFailedToLoad(string adUnitId, UnityAdsLoadError error, string message)
     {
         Debug.Log($"Error loading Ad Unit: {adUnitId} - {error.ToString()} - {message}");
         // Optionally execite code if the Ad Unit fails to load, such as attempting to try again.
     }
 
+    /// <summary>
+    /// 広告の表示失敗時にコールされます
+    /// </summary>
+    /// <param name="adUnitId"></param>
+    /// <param name="error"></param>
+    /// <param name="message"></param>
     public void OnUnityAdsShowFailure(string adUnitId, UnityAdsShowError error, string message)
     {
         Debug.Log($"Error showing Ad Unit {adUnitId}: {error.ToString()} - {message}");
         // Optionally execite code if the Ad Unit fails to show, such as loading another ad.
     }
 
+    /// <summary>
+    /// 広告を表示した時にコールされます
+    /// </summary>
+    /// <param name="adUnitId"></param>
     public void OnUnityAdsShowStart(string adUnitId)
     {
         Debug.Log($"OnUnityAdsShowStart {adUnitId}");
         _adStarted = true;
     }
+
+    /// <summary>
+    /// 広告中にクリック（あるいはタップ）された時にコールされます
+    /// </summary>
+    /// <param name="adUnitId"></param>
     public void OnUnityAdsShowClick(string adUnitId) { }
 
     /// <summary>
-    /// 動画広告がスキップあるいは閉じられたらコールされる
+    /// 広告がスキップあるいは閉じられたらコールされます
     /// </summary>
     /// <param name="placementId"></param>
     /// <param name="showCompletionState"></param>
