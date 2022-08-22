@@ -25,6 +25,9 @@
 
   - Adsがオンである
   - Ads PackageのCurrent VersionとLatest Version Availableが同じである
+    - v4.3.0だとAndroidで正常動作しない可能性があるため、使用しない
+    - 任意のバージョンにするには Packages/manifest.json を編集しバージョンを指定すること
+      - 正常に反映させるため、UnityEditorを閉じた状態でLibraryフォルダを削除してから編集すること
   - Test modeのチェックがオフである
     - テストする際はオンにしてください
   - Game IdのAndroid、iOSに値が入っている
@@ -93,7 +96,7 @@
     - その他の設定 > ターゲットアーキテクチャ（ARMv7とARM64にチェック、x86(Chrome OS)とx86-64(Chrome OS)はチェックが外れている）
     - 公開設定 > カスタムキーストア (チェックを入れる)
       - 選択からキーストアファイルを選択<br>
-      [**ここからキーストアファイルをダウンロードしてください**](https://drive.google.com/file/d/1p56WvSfQdkMEB1EDDrAJhWAnEQ4MI4xu/view?usp=sharing)
+        [**ここからキーストアファイルをダウンロードしてください**](https://drive.google.com/file/d/1p56WvSfQdkMEB1EDDrAJhWAnEQ4MI4xu/view?usp=sharing)
         - パスワードは「%G4!KZNmvQKV」
           - プロジェクトキーのエイリアスの選択から「元気玉！sdgs～」を選択
             - パスワードは「%G4!KZNmvQKV」
