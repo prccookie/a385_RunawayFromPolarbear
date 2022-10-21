@@ -2,9 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Advertisements;
+using UnityEngine.UIElements;
 #if UNITY_IOS
 using Unity.Advertisement.IosSupport;
 #endif
+
+public enum BPos
+{
+    TOP_LEFT = BannerPosition.TOP_LEFT,
+    TOP_CENTER = BannerPosition.TOP_CENTER,
+    TOP_RIGHT = BannerPosition.TOP_RIGHT,
+    BOTTOM_LEFT = BannerPosition.BOTTOM_LEFT,
+    BOTTOM_CENTER = BannerPosition.BOTTOM_CENTER,
+    BOTTOM_RIGHT = BannerPosition.BOTTOM_RIGHT,
+    CENTER = BannerPosition.CENTER
+}
 
 public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityAdsLoadListener, IUnityAdsShowListener
 {
@@ -182,9 +194,9 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     /// <summary>
     /// バナー広告をロードします
     /// </summary>
-    public void LoadBannerAds()
+    public void LoadBannerAds(BPos position = BPos.BOTTOM_CENTER)
     {
-        Advertisement.Banner.SetPosition(BannerPosition.BOTTOM_CENTER);
+        Advertisement.Banner.SetPosition((BannerPosition)position);
         Debug.Log("LoadBannerAds Ad: " + _bannerAdUnitId);
         Advertisement.Banner.Load(_bannerAdUnitId);
     }

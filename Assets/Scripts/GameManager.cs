@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    [SerializeField] private AdManager _adManager;
+
     [SerializeField] private Transform _player;
     [SerializeField] private Transform _dot;
 
@@ -82,6 +84,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void OnClickRetryButton()
     {
+        StartCoroutine(_adManager.ShowInterstitialAdsAsync());
         InitializeGame();
     }
 
