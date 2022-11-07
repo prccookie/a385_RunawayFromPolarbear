@@ -5,23 +5,41 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] private AdManager _adManager;
+    [SerializeField]
+    private AdManager _adManager;
 
-    [SerializeField] private Transform _player;
-    [SerializeField] private Transform _dot;
+    [SerializeField]
+    private Transform _player;
 
-    [SerializeField] private Transform _startPanel;
-    [SerializeField] private Transform _mainPanel;
-    [SerializeField] private Transform _controlPanel;
-    [SerializeField] private Transform _gameOverPanel;
+    [SerializeField]
+    private Transform _dot;
 
-    [SerializeField] private TextMeshProUGUI _score;
-    [SerializeField] private TextMeshProUGUI _resultScore;
-    [SerializeField] private TextMeshProUGUI _hiScore;
+    [SerializeField]
+    private Transform _startPanel;
 
-    [SerializeField] private float _playerSpeed = 20f;
+    [SerializeField]
+    private Transform _mainPanel;
+
+    [SerializeField]
+    private Transform _controlPanel;
+
+    [SerializeField]
+    private Transform _gameOverPanel;
+
+    [SerializeField]
+    private TextMeshProUGUI _score;
+
+    [SerializeField]
+    private TextMeshProUGUI _resultScore;
+
+    [SerializeField]
+    private TextMeshProUGUI _hiScore;
+
+    [SerializeField]
+    private float _playerSpeed = 20f;
 
     public bool L_Flg { get; set; } = false;
+
     public bool R_Flg { get; set; } = false;
 
     private RectTransform _mainPanelRect;
@@ -57,7 +75,8 @@ public class GameManager : MonoBehaviour
     private void InitializeGame()
     {
         _dot.localPosition = Vector3.zero;
-        _player.GetComponent<RectTransform>().anchoredPosition = new Vector3(0, 500, 0);
+        _player.GetComponent<RectTransform>().anchoredPosition =
+            new Vector3(0, 500, 0);
         _score.text = "0";
         _startPanel.gameObject.SetActive(true);
         _mainPanel.gameObject.SetActive(false);
@@ -97,30 +116,34 @@ public class GameManager : MonoBehaviour
         if (L_Flg || Input.GetKey(KeyCode.LeftArrow))
         {
             // 移動処理
-            _player.position = new Vector3(
-                _player.position.x - _playerSpeed,
-                _player.position.y,
-                _player.position.z
-                );
+            _player.position =
+                new Vector3(_player.position.x - _playerSpeed,
+                    _player.position.y,
+                    _player.position.z);
+
             // 左端移動制限
-            _player.position = _player.position.x < 0
-                ? new Vector3(0, _player.position.y, _player.position.z)
-                : _player.position;
+            _player.position =
+                _player.position.x < 0
+                    ? new Vector3(0, _player.position.y, _player.position.z)
+                    : _player.position;
         }
 
         // 右移動
         if (R_Flg || Input.GetKey(KeyCode.RightArrow))
         {
             // 移動処理
-            _player.position = new Vector3(
-                _player.position.x + _playerSpeed,
-                _player.position.y,
-                _player.position.z
-                );
+            _player.position =
+                new Vector3(_player.position.x + _playerSpeed,
+                    _player.position.y,
+                    _player.position.z);
+
             // 右端移動制限
-            _player.position = _player.position.x > _mainPanelRect.rect.width
-                ? new Vector3(_mainPanelRect.rect.width, _player.position.y, _player.position.z)
-                : _player.position;
+            _player.position =
+                _player.position.x > _mainPanelRect.rect.width
+                    ? new Vector3(_mainPanelRect.rect.width,
+                        _player.position.y,
+                        _player.position.z)
+                    : _player.position;
         }
     }
 
@@ -152,7 +175,8 @@ public class GameManager : MonoBehaviour
             _hiScore.text = score.ToString();
             PlayerPrefs.SetInt("HISCORE", score);
             PlayerPrefs.Save();
-        } else
+        }
+        else
         {
             _hiScore.text = hiScore.ToString();
         }

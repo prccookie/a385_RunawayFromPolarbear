@@ -7,14 +7,20 @@ using UnityEngine.UI;
 
 public class StartScript : MonoBehaviour
 {
-    [SerializeField] private Transform _basePanel;
-    [SerializeField] private Transform _tutorialPanel;
+    [SerializeField]
+    private Transform _basePanel;
 
-    [SerializeField] private AdManager _adManager;
+    [SerializeField]
+    private Transform _tutorialPanel;
+
+    [SerializeField]
+    private AdManager _adManager;
+
 
 #if UNITY_IOS
     [DllImport("__Internal")]
     private static extern void _requestIDFA();
+
     private void DelayIDFA()
     {
 #if !UNITY_EDITOR
@@ -22,6 +28,7 @@ public class StartScript : MonoBehaviour
 #endif
     }
 #endif
+
 
     // Start is called before the first frame update
     void Start()
@@ -35,7 +42,6 @@ public class StartScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
     }
 
     /// <summary>

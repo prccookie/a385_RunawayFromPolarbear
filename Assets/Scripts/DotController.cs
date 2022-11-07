@@ -5,13 +5,20 @@ using UnityEngine;
 
 public class DotController : MonoBehaviour
 {
-    [SerializeField] private float _speed = 500f;
-    [SerializeField, Range(0f, 200f)] private float _speedRatio = 100f;
-    [SerializeField] private int _addScore = 100;
+    [SerializeField]
+    private float _speed = 500f;
 
-    [SerializeField] private TextMeshProUGUI _score;
+    [SerializeField, Range(0f, 200f)]
+    private float _speedRatio = 100f;
+
+    [SerializeField]
+    private int _addScore = 100;
+
+    [SerializeField]
+    private TextMeshProUGUI _score;
 
     private Rigidbody2D rb;
+
     private Transform _dotTransform;
 
     private int _reflectCnt = 0;
@@ -25,12 +32,10 @@ public class DotController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
     }
 
     public void Initialize()
     {
-
         rb = GetComponent<Rigidbody2D>();
         _dotTransform = transform;
         rb.velocity = new Vector2(_speed, _speed);
@@ -50,7 +55,8 @@ public class DotController : MonoBehaviour
             Vector3 dir = (dotPos - playerPos).normalized;
 
             _reflectCnt++;
-            float currentSpeed = rb.velocity.magnitude + (_reflectCnt * _speedRatio);
+            float currentSpeed =
+                rb.velocity.magnitude + (_reflectCnt * _speedRatio);
 
             rb.velocity = dir * currentSpeed;
 
@@ -60,7 +66,8 @@ public class DotController : MonoBehaviour
 
     private void AddScore()
     {
-        int currentScore = PlayerPrefs.GetInt("SCORE") + (_addScore * _reflectCnt);
+        int currentScore =
+            PlayerPrefs.GetInt("SCORE") + (_addScore * _reflectCnt);
 
         PlayerPrefs.SetInt("SCORE", currentScore);
         PlayerPrefs.Save();

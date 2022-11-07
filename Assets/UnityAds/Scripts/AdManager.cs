@@ -7,6 +7,7 @@ using UnityEngine.UIElements;
 using Unity.Advertisement.IosSupport;
 #endif
 
+
 public enum BPos
 {
     TOP_LEFT = BannerPosition.TOP_LEFT,
@@ -18,72 +19,128 @@ public enum BPos
     CENTER = BannerPosition.CENTER
 }
 
-public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityAdsLoadListener, IUnityAdsShowListener
+public class
+AdManager
+:
+MonoBehaviour,
+IUnityAdsInitializationListener,
+IUnityAdsLoadListener,
+IUnityAdsShowListener
 {
     // GameIDs
     string android_gameId = "";
+
     string ios_gameId = "";
+
     // BannerID
     const string ios_bannerPlacementId = "Banner_iOS";
+
     const string android_bannetPlacementId = "Banner_Android";
+
     // InterstitialID
     const string ios_interstitialPlacementId = "Interstitial_iOS";
+
     const string android_interstitialPlacementId = "Interstitial_Android";
+
     bool testMode = false;
 
     private bool _initializationAds = false;
+
     private string _gameId;
+
     private string _bannerAdUnitId;
+
     private string _interstitialAdUnitId;
+
     private bool _isLoading = false;
+
     private bool _isLoadedBanner = false;
+
     private bool _isLoadedInterstitial = false;
+
     private bool _adStarted = false;
+
     private bool _adClosed = false;
 
     /// <summary>
     /// 広告が初期化されているか
     /// </summary>
-    public bool InitializationAds {
-		get { return _initializationAds; }
-		set { _initializationAds = value; }
-	}
+    public bool InitializationAds
+    {
+        get
+        {
+            return _initializationAds;
+        }
+        set
+        {
+            _initializationAds = value;
+        }
+    }
 
     /// <summary>
     /// バナーがロードされているか
     /// </summary>
-    public bool IsLoadedBanner {
-		get { return _isLoadedBanner; }
-		set { _isLoadedBanner = value; }
-	}
+    public bool IsLoadedBanner
+    {
+        get
+        {
+            return _isLoadedBanner;
+        }
+        set
+        {
+            _isLoadedBanner = value;
+        }
+    }
 
     /// <summary>
     /// 動画広告がロードされているか
     /// </summary>
-	public bool IsLoadedInterstitial {
-		get { return _isLoadedInterstitial; }
-		set { _isLoadedInterstitial = value; }
-	}
+    public bool IsLoadedInterstitial
+    {
+        get
+        {
+            return _isLoadedInterstitial;
+        }
+        set
+        {
+            _isLoadedInterstitial = value;
+        }
+    }
 
     /// <summary>
     /// 動画広告が開始したか
     /// </summary>
-	public bool AdStarted {
-		get { return _adStarted; }
-		set { _adStarted = value; }
-	}
+    public bool AdStarted
+    {
+        get
+        {
+            return _adStarted;
+        }
+        set
+        {
+            _adStarted = value;
+        }
+    }
 
     /// <summary>
     /// 動画広告が終了したか
     /// </summary>
-	public bool AdClosed {
-		get { return _adClosed; }
-		set { _adClosed = value; }
-	}
+    public bool AdClosed
+    {
+        get
+        {
+            return _adClosed;
+        }
+        set
+        {
+            _adClosed = value;
+        }
+    }
 
     void Start()
     {
-        ios_gameId = UnityAdsGameIDs.iOS_GameID;;
+        ios_gameId = UnityAdsGameIDs.iOS_GameID;
+
         android_gameId = UnityAdsGameIDs.Android_GameID;
         Debug.Log("iOS ID " + ios_gameId);
         Debug.Log("Android ID " + android_gameId);
@@ -95,9 +152,10 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
             InitializeAds();
         }
     }
+
     void Update()
     {
-        if(!_isLoading && _initializationAds)
+        if (!_isLoading && _initializationAds)
         {
             LoadBannerAds();
             LoadInterstitialAds();
@@ -105,6 +163,7 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
         }
         IsLoadedBanner = Advertisement.Banner.isLoaded;
     }
+
     private void setPlatform()
     {
 #if UNITY_IOS
@@ -118,7 +177,7 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
 #endif
     }
 
-	// Initialize
+    // Initialize
     private void InitializeAds()
     {
         Debug.Log("InitializeAds GameID " + _gameId);
@@ -128,10 +187,17 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     private IEnumerator CheckATTracking()
     {
 #if UNITY_IOS
-        if (ATTrackingStatusBinding.GetAuthorizationTrackingStatus() == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED)
+        if (
+            ATTrackingStatusBinding.GetAuthorizationTrackingStatus() ==
+            ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED
+        )
         {
             ATTrackingStatusBinding.RequestAuthorizationTracking();
-            while (ATTrackingStatusBinding.GetAuthorizationTrackingStatus() == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED)
+            while (ATTrackingStatusBinding.GetAuthorizationTrackingStatus() ==
+                ATTrackingStatusBinding
+                    .AuthorizationTrackingStatus
+                    .NOT_DETERMINED
+            )
             {
                 yield return null;
             }
@@ -148,25 +214,31 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     {
 #if UNITY_IOS
         string _adsStr = "";
+
         // トラッキング許可
-        if (ATTrackingStatusBinding.GetAuthorizationTrackingStatus() == ATTrackingStatusBinding.AuthorizationTrackingStatus.AUTHORIZED)
+        if (
+            ATTrackingStatusBinding.GetAuthorizationTrackingStatus() ==
+            ATTrackingStatusBinding.AuthorizationTrackingStatus.AUTHORIZED
+        )
         {
             MetaData gdprMetaData = new MetaData("gdpr");
             gdprMetaData.Set("consent", "true");
-            Advertisement.SetMetaData(gdprMetaData);
-            _adsStr += "IDFA: " + UnityEngine.iOS.Device.advertisingIdentifier + '\n';
+            Advertisement.SetMetaData (gdprMetaData);
+            _adsStr +=
+                "IDFA: " + UnityEngine.iOS.Device.advertisingIdentifier + '\n';
             _adsStr += "GDPR Meta Data: true";
         }
-        // 許可しないを選択された場合
         else
+        // 許可しないを選択された場合
         {
             MetaData gdprMetaData = new MetaData("gdpr");
             gdprMetaData.Set("consent", "false");
-            Advertisement.SetMetaData(gdprMetaData);
-            _adsStr += "IDFA: " + UnityEngine.iOS.Device.advertisingIdentifier + '\n';
+            Advertisement.SetMetaData (gdprMetaData);
+            _adsStr +=
+                "IDFA: " + UnityEngine.iOS.Device.advertisingIdentifier + '\n';
             _adsStr += "GDPR Meta Data: false";
         }
-        Debug.Log(_adsStr);
+        Debug.Log (_adsStr);
 #endif
     }
 
@@ -185,10 +257,14 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     /// </summary>
     /// <param name="error"></param>
     /// <param name="message"></param>
-    public void OnInitializationFailed(UnityAdsInitializationError error, string message)
+    public void OnInitializationFailed(
+        UnityAdsInitializationError error,
+        string message
+    )
     {
-        Debug.Log($"Unity Ads Initialization Failed: {error.ToString()} - {message}");
-		_initializationAds = false;
+        Debug
+            .Log($"Unity Ads Initialization Failed: {error.ToString()} - {message}");
+        _initializationAds = false;
     }
 
     /// <summary>
@@ -196,9 +272,9 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     /// </summary>
     public void LoadBannerAds(BPos position = BPos.BOTTOM_CENTER)
     {
-        Advertisement.Banner.SetPosition((BannerPosition)position);
+        Advertisement.Banner.SetPosition((BannerPosition) position);
         Debug.Log("LoadBannerAds Ad: " + _bannerAdUnitId);
-        Advertisement.Banner.Load(_bannerAdUnitId);
+        Advertisement.Banner.Load (_bannerAdUnitId);
     }
 
     /// <summary>
@@ -207,7 +283,7 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     public void ShowBannerAds()
     {
         Debug.Log("ShowBannerAds Ad: " + _bannerAdUnitId);
-        Advertisement.Banner.Show(_bannerAdUnitId);
+        Advertisement.Banner.Show (_bannerAdUnitId);
     }
 
     /// <summary>
@@ -221,7 +297,7 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
         {
             yield return new WaitForSeconds(0.3f);
         }
-        Advertisement.Banner.Show(_bannerAdUnitId);
+        Advertisement.Banner.Show (_bannerAdUnitId);
     }
 
     /// <summary>
@@ -240,7 +316,7 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     {
         AdClosed = false;
         Debug.Log("ShowInterstitialAds Ad: " + _interstitialAdUnitId);
-		Advertisement.Show(_interstitialAdUnitId, this);
+        Advertisement.Show(_interstitialAdUnitId, this);
     }
 
     /// <summary>
@@ -256,7 +332,7 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
             yield return new WaitForSeconds(0.3f);
         }
         AdClosed = false;
-		Advertisement.Show(_interstitialAdUnitId, this);
+        Advertisement.Show(_interstitialAdUnitId, this);
     }
 
     /// <summary>
@@ -281,9 +357,14 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     /// <param name="adUnitId"></param>
     /// <param name="error"></param>
     /// <param name="message"></param>
-    public void OnUnityAdsFailedToLoad(string adUnitId, UnityAdsLoadError error, string message)
+    public void OnUnityAdsFailedToLoad(
+        string adUnitId,
+        UnityAdsLoadError error,
+        string message
+    )
     {
-        Debug.Log($"Error loading Ad Unit: {adUnitId} - {error.ToString()} - {message}");
+        Debug
+            .Log($"Error loading Ad Unit: {adUnitId} - {error.ToString()} - {message}");
         // Optionally execite code if the Ad Unit fails to load, such as attempting to try again.
     }
 
@@ -293,9 +374,14 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     /// <param name="adUnitId"></param>
     /// <param name="error"></param>
     /// <param name="message"></param>
-    public void OnUnityAdsShowFailure(string adUnitId, UnityAdsShowError error, string message)
+    public void OnUnityAdsShowFailure(
+        string adUnitId,
+        UnityAdsShowError error,
+        string message
+    )
     {
-        Debug.Log($"Error showing Ad Unit {adUnitId}: {error.ToString()} - {message}");
+        Debug
+            .Log($"Error showing Ad Unit {adUnitId}: {error.ToString()} - {message}");
         // Optionally execite code if the Ad Unit fails to show, such as loading another ad.
     }
 
@@ -313,17 +399,26 @@ public class AdManager : MonoBehaviour, IUnityAdsInitializationListener, IUnityA
     /// 広告中にクリック（あるいはタップ）された時にコールされます
     /// </summary>
     /// <param name="adUnitId"></param>
-    public void OnUnityAdsShowClick(string adUnitId) { }
+    public void OnUnityAdsShowClick(string adUnitId)
+    {
+    }
 
     /// <summary>
     /// 広告がスキップあるいは閉じられたらコールされます
     /// </summary>
     /// <param name="placementId"></param>
     /// <param name="showCompletionState"></param>
-    public void OnUnityAdsShowComplete(string placementId, UnityAdsShowCompletionState showCompletionState)
+    public void OnUnityAdsShowComplete(
+        string placementId,
+        UnityAdsShowCompletionState showCompletionState
+    )
     {
         _adClosed = true;
         _adStarted = false;
-        Debug.Log("OnUnityAdsShowComplete:" + placementId + " State:" + showCompletionState.ToString());
-	}
+        Debug
+            .Log("OnUnityAdsShowComplete:" +
+            placementId +
+            " State:" +
+            showCompletionState.ToString());
+    }
 }
