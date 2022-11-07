@@ -71,6 +71,24 @@
   }
   ```
 
+- UnityAdsのダッシュボード上での設定に関して
+  - Monetization > Current ProjectのAd Controls > Category Filters > Google Play Store
+    - 以下の項目にチェックを入れてください
+      - Casino
+      - Lottery And Gambling
+      - Dating and Social Media
+      - Religion and Spirituality
+      - Alcoholic Beverages
+      - Personal Finance<br>
+      ※Apple App Storeでは設定不要です。<br>
+      わからない方は以下のリンクからご覧ください。<br>
+      ![sample01](https://lh3.googleusercontent.com/drive-viewer/AJc5JmSVNH7kZqzfnEMucuOcMsx85FGtB_2kaXQNsQCVncgBnhPRhlCdSTA3FKwuPX4xlbsnQP20qAvDhqO-nd9YrjW2Kl9n=s0)
+
+  - Monetization > Current ProjectのAd Controls > Age Settings > Google Play Store
+    - 「Do not show ads rated 13+」に設定してください<br>
+    ※Apple App Storeでは設定不要です。<br>
+    わからない方は以下のリンクからご覧ください。<br>
+    ![sample02](https://lh3.googleusercontent.com/drive-viewer/AJc5JmSjWTJMpTnlZpiga8GX5M-nqfxQF12iNw6VXRwCp7LsPZdp9V4ALJ8jjsst0ztWz_LXJ_sR_gxYpJ4k_8xtLb0cISIMTQ=s0)
   
 
 ## リリース直前確認事項
