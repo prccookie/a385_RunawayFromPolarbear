@@ -64,6 +64,8 @@ sysinfo.txt
 *.unitypackage
 *.app
 *.zip
+*BurstDebugInformation_DoNotShip
+*BackUpThisFolder_ButDontShipItWithYourGame
 
 # Crashlytics generated file
 crashlytics-build.properties
