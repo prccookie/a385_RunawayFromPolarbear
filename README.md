@@ -11,6 +11,10 @@
 	- ウィンドウ->一般->デバイスシミュレーターを開く
 	- ヒエラルキー内のSampleScene/Canvas/Panel/Text (TMP)でテキストを編集し、漢字以外の日本語が表示されることを確認する
 
+※項4までの流れが分からない方は以下の動画を見てください。
+
+https://www.youtube.com/watch?v=QutBGosO7oQ
+
 ---
 ## フォルダ構成
 - Plugins
