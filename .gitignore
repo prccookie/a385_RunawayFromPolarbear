@@ -66,6 +66,8 @@ sysinfo.txt
 *.zip
 *BurstDebugInformation_DoNotShip
 *BackUpThisFolder_ButDontShipItWithYourGame
+*Screenshots
+*Recordings
 
 # Crashlytics generated file
 crashlytics-build.properties
