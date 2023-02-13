@@ -19,6 +19,9 @@ public class XcodeBuild
 
         var rootDict = plist.root;
 
+        // add Development localization
+        rootDict.SetString("CFBundleDevelopmentRegion", "ja_JP");
+
         // add key-value list
         rootDict
             .SetString("NSUserTrackingUsageDescription",
