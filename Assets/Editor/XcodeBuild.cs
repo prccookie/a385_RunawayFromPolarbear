@@ -40,7 +40,22 @@ public class XcodeBuild
 ///////////////////////////////////////////////////////////////////////////////////
 /////////// Disabling Bitcode and Always Embed Swift Standard Libraries ///////////
 ///////////////////////////////////////////////////////////////////////////////////
+// 参考にさせて頂いたURL：https://amagamina.jp/blog/cloud-build-ios-bitcode/
 // 参考にさせて頂いたURL：https://support.unity.com/hc/en-us/articles/207942813-How-can-I-disable-Bitcode-support-
+public static class DisableBitCodeBuildProcessor
+{
+	[PostProcessBuild]
+	private static void OnPostProcessBuild(BuildTarget buildTarget, string path)
+	{
+		if (buildTarget != BuildTarget.iOS) return;
+		
+		var projectPath = PBXProject.GetPBXProjectPath(path);
+		var content = File.ReadAllText(@projectPath);
+		content = content.Replace("ENABLE_BITCODE = YES", "ENABLE_BITCODE = NO");
+		File.WriteAllText(projectPath, content);
+	}
+}
+
 class InfoSettings: IPostprocessBuildWithReport
 {
     public int callbackOrder { get { return 0; } }
