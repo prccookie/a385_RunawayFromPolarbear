@@ -20,9 +20,6 @@ public class XcodeBuild
         plist.ReadFromString(File.ReadAllText(plistPath));
 
         var rootDict = plist.root;
-        
-        // add CFBundleLocalizations
-        rootDict.SetString("CFBundleLocalizations", "ja");
 
         // add Development localization
         rootDict.SetString( "CFBundleDevelopmentRegion", "ja_JP" );
