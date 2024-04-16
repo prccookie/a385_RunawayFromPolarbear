@@ -1,58 +1,64 @@
 ## 使い方
+
 1. 画面右上の「・・・」から「Fork this repository」を選択してください
 2. Workspaceが「GarhiSDGs」、プロジェクトが「SDGs」になっていることを確認したら、名前の欄にリポジトリ名を入れてください
-	- リポジトリ名は a'プロジェクト番号3桁'_'ゲーム名を半角英数字(ハイフンで繋げる)'
-	- 例：a102のゲーム名「めざせ！はるかなるおおぞら！」であるとする場合
-	「a102_MezaseHarukanaruOzora」のようにしてください！
-3. リポジトリをフォークボタンを押下してください
-4. フォークが完了したら、クローンしてください
-5. Unity v2021.3.6f1でクローンしたフォルダを開いたら、以下のチェックをしてください
-	- Assets/Scenes/SampleScene.unityを開く
-	- ウィンドウ->一般->デバイスシミュレーターを開く
-	- ヒエラルキー内のSampleScene/Canvas/Panel/Text (TMP)でテキストを編集し、漢字以外の日本語が表示されることを確認する
+   - リポジトリ名は a'プロジェクト番号3桁'_'ゲーム名を半角英数字(ハイフンで繋げる)'
+   - 例：a102のゲーム名「めざせ！はるかなるおおぞら！」であるとする場合
+     「a102_MezaseHarukanaruOzora」のようにしてください！
+3. リポジトリをフォークボタンを押してください
+4. フォークが完了したらクローンしてください
+5. Unity v2021.3.6f1でクローンしたフォルダを開いて作業を開始してください
 
 ※項4までの流れが分からない方は以下の動画を見てください。
 
-https://www.youtube.com/watch?v=QutBGosO7oQ
-
----
-## フォルダ構成
-- Plugins
-	- iOS - iOSで使用する広告関係プラグイン
-- Resources
-	- AppIcons - アプリのアイコンを入れるフォルダ（なければ作成してください）
-	- Images - ゲームに使用する画像を入れるフォルダ（なければ作成してください）
-- Scenes - シーンファイルを入れるフォルダ
-- Scripts - スクリプトファイルを入れるフォルダ
-- TextMesh Pro - TextMesh Proのフォルダ
+[https://www.youtube.com/watch?v=QutBGosO7oQ]()
 
 ---
 
-## プラグイン
+## フォルダ構成 (要確認)
 
-- Google Play Store アプリケーションバージョンチェック用パッケージ
-  - [GitHub](https://github.com/google/play-unity-plugins/releases)
-- 広告用Xcode用フレームワーク
-  - トラッキング許可のダイアログを表示させること
-  - 起動時の画面に以下のコードを追記
+**基本的にフォルダ構成は以下の通りにしてください。**
 
-```C#
-using System.Runtime.InteropServices;
+❌️：削除NG
+⭕️：削除OK
+📁：必ずフォルダ作成
 
-public class XXXX: MonoBehaviour
-{
-
-#if UNITY_IOS
-  [DllImport("__Internal")]
-  private static extern void _requestIDFA();
-#endif
-  
-  void Start()
-	{
-#if UNITY_IOS
-  	_requestIDFA();
-#endif
-	}
-}
 ```
+/template/Assets/
+│　
+├─ CommonClass - ⭕️使い回しが出来るプライバシーポリシーのボタンのプレハブがあります
+│　　
+├─ Editor - ❌️ビルド設定やその他設定に関するフォルダ
+│　　　
+├─ Plugins - ❌️
+│　│　
+│　└─ iOS - ❌️iOSで使用する広告関係プラグイン
+│　　　　　　　　　
+├─ Resources - 📁作業時にフォルダ作成してください。
+│　│　
+│　├─ AppIcons - 📁ゲームのアイコン画像保存場所
+│　│　　　
+│　└─ Images - 📁ゲームで使用する画像保存場所(Googleドライブから使う物だけ入れてください)
+│　　　　　　　　　
+├─ Scenes - 📁シーンファイルを入れるフォルダ。作業時にフォルダ作成してください。
+│　　　　　
+├─ Scripts - 📁スクリプトファイルを入れるフォルダ。作業時にフォルダ作成してください。
+│　　　　　
+├─ Sample_ReflekDot - ⭕️サンプルゲーム。動作確認が済んだら適宜削除してOKです。
+│　　　　　
+├─ TextMesh Pro - ⭕️TextMesh Proのフォルダ
+│　　　　　
+├─ UnityAds - ❌️UnityAdsのフォルダ。広告を導入するのに使用したりします。
+│　　　　　
+└─ YamlDotNet - ❌️
+```
+---
 
+## その他リンク集等
+
+* [【ルール厳守・必読】コーディングマニュアル&amp;チェックリスト](https://garhisdgs.sytes.net/boards/2/topics/14)
+* [Sourcetreeの使用方法](https://drive.google.com/file/d/10C3awYksh9BkPtdYKzNXEZIKqqQKqD-A/view)
+
+---
+
+更新日時：令和6年4月16日(火)
