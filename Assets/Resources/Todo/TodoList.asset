@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9dfa825770c5486b9d95384bc7f7a1a, type: 3}
+  m_Name: TodoList
+  m_EditorClassIdentifier: 
+  owners:
+  - name: "\u901A\u5E38"
+    color: {r: 1, g: 1, b: 1, a: 1}
+    index: 0
+  - name: "\u30E1\u30E2"
+    color: {r: 1, g: 0.99437773, b: 0, a: 1}
+    index: 1
+  items:
+  - owner:
+      name: "\u30E1\u30E2"
+      color: {r: 1, g: 0.99437773, b: 0, a: 1}
+      index: 1
+    task: "4-0. Redmine\u300C\u3010\u30EB\u30FC\u30EB\u53B3\u5B88\u30FB\u5FC5\u8AAD\u3011\u30B3\u30FC\u30C7\u30A3\u30F3\u30B0\u30DE\u30CB\u30E5\u30A2\u30EB&\u30C1\u30A7\u30C3\u30AF\u30EA\u30B9\u30C8\u300D\u3092\u958B\u3044\u3066\u304F\u3060\u3055\u3044\uFF01"
+    isComplete: 0
+  - owner:
+      name: "\u901A\u5E38"
+      color: {r: 1, g: 1, b: 1, a: 1}
+      index: 0
+    task: "4-1. Android\u3068iOS\u4E21\u65B9\u306E\u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0\u3067\u5B9F\u884C&\u30D3\u30EB\u30C9\u3057\u3066\u3082\u30A8\u30E9\u30FC\u304C\u767A\u751F\u3057\u306A\u3044(\u3084\u3063\u3066\u306A\u3044\u4EBA\u304C\u591A\u6570\u3044\u308B\u306E\u3067\u53B3\u91CD\u78BA\u8A8D\uFF01)"
+    isComplete: 0
+  - owner:
+      name: "\u901A\u5E38"
+      color: {r: 1, g: 1, b: 1, a: 1}
+      index: 0
+    task: "4-2. Unity\u30A8\u30C7\u30A3\u30BF\u4E0A\u3067\u69D8\u3005\u306A\u753B\u9762\u30B5\u30A4\u30BA\u306B\u3057\u3066\u3082\u9069\u5207\u306BUI\u304C\u8868\u793A\u3055\u308C\u3066\u3044\u308B\u4E8B"
+    isComplete: 0
+  - owner:
+      name: "\u901A\u5E38"
+      color: {r: 1, g: 1, b: 1, a: 1}
+      index: 0
+    task: "4-3. Android\u7AEF\u672B\u3067\u5B9F\u969B\u306B\u52D5\u4F5C\u30C6\u30B9\u30C8\u3092\u3059\u308B(Android\u7AEF\u672B\u3092\u304A\u6301\u3061\u3067\u306A\u3044\u65B9\u306FAndroid
+      Studio\u7B49\u306E\u30A8\u30DF\u30E5\u30EC\u30FC\u30BF\u3067\u4EE3\u7528\u3057\u3066\u304F\u3060\u3055\u3044)"
+    isComplete: 0
+  - owner:
+      name: "\u901A\u5E38"
+      color: {r: 1, g: 1, b: 1, a: 1}
+      index: 0
+    task: "4-4. (1)\u6B63\u78BA\u306A\u30D7\u30ED\u30C0\u30AF\u30C8\u540D\u304C\u8A18\u5165\u3057\u3066\u3042\u308B(\u203B\u30D7\u30ED\u30C0\u30AF\u30C8\u540D\u306F\u30B2\u30FC\u30E0\u540D\u306E\u4E8B)"
+    isComplete: 0
+  - owner:
+      name: "\u901A\u5E38"
+      color: {r: 1, g: 1, b: 1, a: 1}
+      index: 0
+    task: "4-4. (2)\u30A2\u30D7\u30EA\u306E\u5411\u304D\u3092\u6307\u5B9A\u3059\u308B\uFF08\u89E3\u50CF\u5EA6\u3068\u8868\u793A
+      > \u5411\u304D > \u30C7\u30D5\u30A9\u30EB\u30C8\u306E\u5411\u304D\uFF09"
+    isComplete: 0
+  - owner:
+      name: "\u901A\u5E38"
+      color: {r: 1, g: 1, b: 1, a: 1}
+      index: 0
+    task: "4-4. (3)\u30D0\u30FC\u30B8\u30E7\u30F3\u304C 1.0.0 \u3067\u3042\u308B\uFF08\u9069\u5B9C\u5909\u66F4\uFF09"
+    isComplete: 0
+  - owner:
+      name: "\u901A\u5E38"
+      color: {r: 1, g: 1, b: 1, a: 1}
+      index: 0
+    task: "4-4. (4)\u30D0\u30F3\u30C9\u30EB\u30D0\u30FC\u30B8\u30E7\u30F3\u30B3\u30FC\u30C9\u304C\u300C1\u300D\u3042\u308B\uFF08\u9069\u5B9C\u5909\u66F4\uFF09"
+    isComplete: 0
+  - owner:
+      name: "\u901A\u5E38"
+      color: {r: 1, g: 1, b: 1, a: 1}
+      index: 0
+    task: "4-4. (5)\u30C7\u30D5\u30A9\u30EB\u30C8\u306E\u30A2\u30A4\u30B3\u30F3\u3092\u5FC5\u305A\u8A2D\u5B9A\u3059\u308B\u4E8B"
+    isComplete: 0
+  - owner:
+      name: "\u901A\u5E38"
+      color: {r: 1, g: 1, b: 1, a: 1}
+      index: 0
+    task: "4-4. (6)\u30D1\u30C3\u30B1\u30FC\u30B8\u540D\u30FB\u30D0\u30F3\u30C9\u30EB\u540D\u3092\u8A2D\u5B9A\u3057\u3066\u3042\u308B(\u53B3\u91CD\u78BA\u8A8D\u30FBiOS\u3060\u3051\u8A2D\u5B9A\u3057\u3066\u306A\u3044\u4EBA\u304C\u3044\u308B\u306E\u3067\u8981\u30C1\u30A7\u30C3\u30AF)"
+    isComplete: 0
+  - owner:
+      name: "\u901A\u5E38"
+      color: {r: 1, g: 1, b: 1, a: 1}
+      index: 0
+    task: "4-5. \u30B9\u30AF\u30EA\u30FC\u30F3\u30B7\u30E7\u30C3\u30C8\u3092\u7528\u610F\u3059\u308B"
+    isComplete: 0
