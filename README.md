@@ -38,8 +38,6 @@
 │　　　　　　　　　
 ├─ Resources - ❌️
 │　│　
-│　├─ Todo - ❌️TodoListのフォルダ。消さないでください。
-│　│
 │　├─ AppIcons - 📁ゲームのアイコン画像保存場所
 │　│　　　
 │　└─ Images - 📁ゲームで使用する画像保存場所(Googleドライブから使う物だけ入れてください)
@@ -61,9 +59,9 @@
 
 ## その他リンク集等
 
-* [【ルール厳守・必読】コーディングマニュアル&amp;チェックリスト](https://garhisdgs.sytes.net/boards/2/topics/14)
+* [【ルール厳守・必読】コーディングマニュアル&チェックリスト](https://garhisdgs.sytes.net/boards/2/topics/14)
 * [Sourcetreeの使用方法](https://drive.google.com/file/d/10C3awYksh9BkPtdYKzNXEZIKqqQKqD-A/view)
 
 ---
 
-更新日時：令和6年5月13日(月)
+更新日時：令和6年5月22日(水)
