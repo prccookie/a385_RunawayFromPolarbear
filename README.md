@@ -11,7 +11,7 @@
 
 ※項4までの流れが分からない方は以下の動画を見てください。
 
-[https://www.youtube.com/watch?v=QutBGosO7oQ]()
+[https://www.youtube.com/watch?v=QutBGosO7oQ](https://www.youtube.com/watch?v=QutBGosO7oQ)
 
 ---
 
@@ -64,4 +64,4 @@
 
 ---
 
-更新日時：令和6年5月22日(水)
+更新日時：令和6年6月3日(月)
