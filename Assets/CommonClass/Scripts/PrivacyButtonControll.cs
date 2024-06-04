@@ -6,6 +6,6 @@ public class PrivacyButtonControll : MonoBehaviour
 {
     public void pushPrivacyPolicy()
     {
-        Application.OpenURL("https://garhisdgs.com/privacy.html");
+        Application.OpenURL("https://garhisdgs.com/privacy");
     }
 }
