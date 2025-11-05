@@ -7,7 +7,7 @@ public class Title_Sub : MonoBehaviour
     [SerializeField]
     private Title TitleManager;
 
-    Vector2 myPostion;
+    Vector3 myPostion;
     RectTransform AncPostion;
 
     private string myname;
@@ -38,7 +38,7 @@ public class Title_Sub : MonoBehaviour
     {
         if (TitleManager.gamenNO == gamenNO)
         {
-            AncPostion.anchoredPosition = new Vector2(TitleManager.pageNO * -1600, 0);
+            AncPostion.anchoredPosition = new Vector3(TitleManager.pageNO * -1600, 0 ,0);
         }
         else
         {
